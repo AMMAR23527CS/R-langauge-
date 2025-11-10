@@ -1,0 +1,19 @@
+## Dataset # vehical fuel efficiency
+
+vehicle<-data.frame(
+  model=paste0("car_",1:20),
+  brand=rep(c("Toyota","Honda","Suzuki","KIa"),
+            length.out=20),
+  engine_size=runif(20,1.0,2.5),
+  mileage=runif(20,10,20),
+  price=seq(200000,400000,length.out=20)
+)
+
+## Q: filter vehicle with mileage>15 and price< 3 million
+vehicle %>% filter(mileage>15,price<3000000)
+
+## crete a satter plot of mileage vs price by brand 
+
+ggplot(vehicle,aes(x=mileage,y=price,colour = brand))+
+  geom_point(size=3)+theme_minimal()
+ 
